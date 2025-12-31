@@ -3,7 +3,7 @@ import api from './api';
 export interface Table {
       id: string;
       name: string;
-      status: 'EMPTY' | 'OCCUPIED';
+      status: 'EMPTY' | 'OCCUPIED' | 'PARTIAL';
       is_active: boolean;
       created_at: string;
 }
@@ -11,7 +11,9 @@ export interface Table {
 export const tableService = {
       // Get all tables
       getTables: async (): Promise<Table[]> => {
-            const response = await api.get('/tables/');
+            const response = await api.get('/tables/', {
+                  params: { _t: Date.now() }
+            });
             return response.data;
       },
 

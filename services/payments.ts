@@ -38,4 +38,20 @@ export const paymentService = {
             });
             return response.data;
       },
+
+      // Checkout specific items
+      checkoutItems: async (
+            sessionId: string,
+            items: { id: string; quantity: number }[],
+            paymentMethod: 'CASH' | 'TRANSFER',
+            paidBy: string
+      ) => {
+            const response = await api.post('/payments/checkout_items/', {
+                  session_id: sessionId,
+                  items,
+                  payment_method: paymentMethod,
+                  paid_by: paidBy,
+            });
+            return response.data;
+      },
 };

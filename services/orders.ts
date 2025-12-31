@@ -14,6 +14,7 @@ export interface OrderItem {
       note: string;
       status: 'ACTIVE' | 'CANCELLED' | 'REPLACED' | 'REFUNDED';
       subtotal: number;
+      is_paid: boolean;
 }
 
 export interface OrderBatch {
@@ -35,6 +36,8 @@ export interface OrderSession {
       closed_at: string | null;
       batches: OrderBatch[];
       total_amount: number;
+      remaining_amount: number;
+      paid_amount: number;
 }
 
 export const orderService = {
@@ -47,9 +50,17 @@ export const orderService = {
             return response.data;
       },
 
+      // Get all sessions
+      getSessions: async (): Promise<OrderSession[]> => {
+            const response = await api.get('/sessions/sessions/');
+            return response.data;
+      },
+
       // Get session details
       getSession: async (sessionId: string): Promise<OrderSession> => {
-            const response = await api.get(`/sessions/sessions/${sessionId}/`);
+            const response = await api.get(`/sessions/sessions/${sessionId}/`, {
+                  params: { _t: Date.now() }
+            });
             return response.data;
       },
 
